@@ -1,0 +1,74 @@
+/* ===== Body style ===== */
+body {
+    background: #f4f4f4;          /* Light gray background for easy on eyes */
+    font-family: 'Segoe UI', Tahoma, Geneva, sans-serif; /* Clean, normal font */
+    display: flex;
+    justify-content: center;       /* Center calculator horizontally */
+    align-items: center;           /* Center calculator vertically */
+    height: 100vh;                 /* Full viewport height */
+    margin: 0;                     /* Remove default browser margin */
+}
+
+/* ===== Calculator container ===== */
+.calculator {
+    background: #ffffff;           /* White card for contrast */
+    width: 320px;                  /* Slightly wider for buttons */
+    padding: 20px;                 /* Inner spacing */
+    border-radius: 12px;           /* Rounded corners */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* Soft shadow for depth */
+    text-align: center;
+}
+
+/* ===== Display screen ===== */
+#display {
+    width: 100%;
+    height: 50px;
+    font-size: 24px;               /* Slightly bigger for readability */
+    margin-bottom: 15px;
+    text-align: right;             /* Right-aligned numbers like real calculator */
+    padding-right: 10px;
+    border: 1px solid #ccc;        /* Light border for separation */
+    border-radius: 5px;            /* Rounded display edges */
+    background-color: #f9f9f9;     /* Light background for display */
+}
+
+/* ===== Buttons ===== */
+.buttons button {
+    width: 22%;                     /* Four buttons per row with spacing */
+    height: 50px;
+    margin: 3px;
+    font-size: 18px;
+    border: none;                   /* Remove default border */
+    border-radius: 8px;             /* Rounded buttons */
+    cursor: pointer;                /* Pointer cursor on hover */
+    transition: all 0.2s ease;     /* Smooth hover effect */
+    background-color: #e0e0e0;     /* Light gray buttons */
+}
+
+.buttons button:hover {
+    background-color: #d1d1d1;     /* Darker on hover */
+}
+
+/* ===== Clear button ===== */
+.clear {
+    width: 96%;                     /* Full width except small padding */
+    background-color: #ff4d4d;      /* Red for clear */
+    color: white;
+}
+
+/* ===== Voice button ===== */
+.voice {
+    width: 100%;
+    margin-top: 10px;
+    height: 45px;
+    font-size: 16px;
+    background-color: #4caf50;      /* Green for voice */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.voice:hover {
+    background-color: #45a049;      /* Slightly darker green on hover */
+}
