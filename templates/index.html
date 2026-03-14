@@ -1,48 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Smart Calculator</title>
-    <link rel="stylesheet" href="/static/style.css">
+<meta charset="UTF-8">
+<title>Cat Calculator</title>
+<link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
 
-<div class="calculator">
-    <input type="text" id="display" placeholder="0" readonly>
+<div class="container">
 
-    <div class="buttons">
-        <button onclick="press('9')">9</button>
-        <button onclick="press('8')">8</button>
-         <button onclick="press('7')">7</button>
+    <h1>🐱 Calculator</h1>
 
-        <button onclick="press('6')">6</button>
-        <button onclick="press('5')">5</button>
-        <button onclick="press('4')">4</button>
+    <div class="calculator">
 
-        <button onclick="press('3')">3</button>
+        <input type="text" id="display" placeholder="0" readonly>
 
-        <button onclick="press('2')">2</button>
-        <button onclick="press('1')">1</button>
+        <div class="buttons">
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button onclick="press('/')">÷</button>
 
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button onclick="press('*')">×</button>
 
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('-')">−</button>
 
-        <button onclick="press('0')">0</button>
-        <button onclick="press('.')">.</button>
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="press('+')">+</button>
+        </div>
 
+        <button class="voice" onclick="startVoice()">🎤 Talk to Cat</button>
 
-        <button onclick="press('+')">+</button>
-        <button onclick="press('-')">−</button>
-        <button onclick="press('*')">×</button>
-        <button onclick="press('/')">÷</button>
-        <button onclick="calculate()">=</button>
-
-
-        <button class="clear" onclick="clearDisplay()">C</button>
     </div>
 
-    <button class="voice" onclick="startVoice()">🎤 Voice Calculation</button>
 </div>
 
 <script src="/static/script.js"></script>
+
 </body>
 </html>

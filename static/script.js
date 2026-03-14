@@ -1,51 +1,33 @@
 let display = document.getElementById("display");
 
-function press(value) {
-    display.value += value;
-}
+let recognition = new webkitSpeechRecognition();
+recognition.lang = "en-US";
+recognition.continuous = true;
 
-function clearDisplay() {
-    display.value = "";
-}
+recognition.onresult = function(event){
 
-function calculate() {
-    fetch("/calculate", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ expression: display.value })
-    })
-    .then(response => response.json())
-    .then(data => display.value = data.result);
-}
+    let speech = event.results[event.results.length-1][0].transcript.toLowerCase();
 
-document.addEventListener("keydown", function(event) {
-    if ("0123456789+-*/.".includes(event.key)) {
-        press(event.key);
+    console.log("User said:", speech);
+
+    // Wake word
+    if(speech.includes("hey cat")){
+        alert("🐱 Cat is listening...");
+        return;
     }
-    if (event.key === "Enter") {
-        calculate();
-    }
-    if (event.key === "Backspace") {
-        display.value = display.value.slice(0, -1);
-    }
-});
 
-function startVoice() {
-    let recognition = new webkitSpeechRecognition();
-    recognition.lang = "en-US";
+    // Convert voice to operators
+    speech = speech
+        .replace("plus","+")
+        .replace("minus","-")
+        .replace("times","*")
+        .replace("multiply","*")
+        .replace("divide","/")
+        .replace("divided by","/");
 
-    recognition.onresult = function(event) {
-        let speech = event.results[0][0].transcript.toLowerCase();
+    display.value = speech;
 
-        speech = speech
-            .replace(/plus/g, "+")
-            .replace(/minus/g, "-")
-            .replace(/times|multiply|into/g, "*")
-            .replace(/divide|divided by/g, "/");
-
-        display.value = speech;
-        calculate();
-    };
-
-    recognition.start();
+    calculate();
 }
+
+recognition.start();
