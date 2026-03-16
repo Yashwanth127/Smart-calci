@@ -1,46 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
+
 <meta charset="UTF-8">
+
 <title>Cat Calculator</title>
+
 <link rel="stylesheet" href="/static/style.css">
+
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>🐱 Calculator</h1>
+<h1>🐱 Cat Calculator</h1>
 
-    <div class="calculator">
+<input type="text" id="display" placeholder="0" readonly>
 
-        <input type="text" id="display" placeholder="0" readonly>
+<div class="buttons">
 
-        <div class="buttons">
-            <button onclick="press('7')">7</button>
-            <button onclick="press('8')">8</button>
-            <button onclick="press('9')">9</button>
-            <button onclick="press('/')">÷</button>
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button onclick="press('/')">÷</button>
 
-            <button onclick="press('4')">4</button>
-            <button onclick="press('5')">5</button>
-            <button onclick="press('6')">6</button>
-            <button onclick="press('*')">×</button>
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button onclick="press('*')">×</button>
 
-            <button onclick="press('1')">1</button>
-            <button onclick="press('2')">2</button>
-            <button onclick="press('3')">3</button>
-            <button onclick="press('-')">−</button>
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button onclick="press('-')">−</button>
 
-            <button onclick="press('0')">0</button>
-            <button onclick="press('.')">.</button>
-            <button onclick="calculate()">=</button>
-            <button onclick="press('+')">+</button>
-        </div>
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="press('+')">+</button>
 
-        <button class="voice" onclick="startVoice()">🎤 Talk to Cat</button>
+<button onclick="backspace()">⌫</button>
+<button class="clear" onclick="clearDisplay()">C</button>
 
-    </div>
+</div>
+
+<button class="voice" onclick="startVoice()">🎤 Talk to Cat</button>
+
+<p id="status"></p>
 
 </div>
 
